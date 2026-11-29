@@ -211,8 +211,9 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
+      domains: z.array(z.string()).optional().describe("A list of company domains, one row per domain in one run. Use this or Domain; when both are set, this list wins. Each domain is billed as its own row."),
     max_charge_usd: z.number().min(0).optional().describe("Optional. The run stops before any charge that would take this run past this amount, and saves every row already paid for. Leave empty to rely only on the maximum cost per run set in Apify, which the run also honors."),
-    domain: z.string().describe("A single company domain, for example 6sense.com. Protocol and path are stripped."),
+    domain: z.string().optional().describe("A single company domain, for example 6sense.com. Protocol and path are stripped."),
     company_name: z.string().optional().describe("Improves matching when the brand differs from the domain stem, for example Gong for gong.io. Derived from the domain when left empty."),
     years: z.string().optional().describe("Comma separated, for example 2025,2026. Events dated outside this set are still returned and flagged. Sent as a string so it works from Clay. Default: \"2025,2026\"."),
     include_own_events: z.boolean().optional().describe("Reports whether the company runs its own conference as a separate field. It is never mixed into the attendance list. Default: true."),

@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "WLhMy8fMDgsxdYxv5",
-    "buildId": "SQvFxPHjs5ISG4Wrl",
-    "buildNumber": "0.0.20",
-    "readAt": "2026-10-05T15:41:13.703Z"
+    "buildId": "9g3pxG5oxilg1oRam",
+    "buildNumber": "0.0.40",
+    "readAt": "2026-11-29T10:15:28.663Z"
   },
   "title": "Event Presence Index",
   "description": "Give it a company domain. It returns the third party conferences and trade shows that company publicly says it attends, with a year for each where one can be resolved. It finds events for roughly 2 companies in 10, and every event it returns is real.",
@@ -17,6 +17,14 @@
       "editor": "textfield",
       "prefill": "6sense.com",
       "example": "6sense.com"
+    },
+    "domains": {
+      "title": "Domains (batch)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "A list of company domains, one row per domain in one run. Use this or Domain; when both are set, this list wins. Each domain is billed as its own row.",
+      "default": [],
+      "prefill": []
     },
     "company_name": {
       "title": "Company name",
@@ -68,21 +76,19 @@
       "default": "false",
       "prefill": "false"
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "hidden"
-    },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
       "type": "number",
       "editor": "number",
       "minimum": 0,
       "description": "Optional. The run stops before any charge that would take this run past this amount, and saves every row already paid for. Leave empty to rely only on the maximum cost per run set in Apify, which the run also honors."
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   },
-  "required": [
-    "domain"
-  ]
+  "required": []
 }

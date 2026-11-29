@@ -12,9 +12,12 @@ const pkg = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
 const TOOL_NAME = "map_company_event_presence";
 const ACTOR_ID = "WLhMy8fMDgsxdYxv5";
 // Every input the live actor marks required must be required in the tool schema.
-const ACTOR_REQUIRED = ["domain"];
+const fixture = JSON.parse(readFileSync(join(here, "fixtures", "live-input-schema.json"), "utf8"));
+const ACTOR_REQUIRED = fixture.required ?? [];
 // Every input the live actor exposes must be exposed by the tool.
-const ACTOR_INPUTS = ["max_charge_usd","company_name", "domain", "include_own_events", "max_queries", "skipCache", "years"];
+const ACTOR_INPUTS = Object.entries(fixture.properties)
+  .filter(([k, p]) => k !== "source_tag" && p.editor !== "hidden")
+  .map(([k]) => k);
 
 // Speak MCP over stdio to the built server and return the tools/list result.
 // No APIFY_TOKEN is set, on purpose: a client must see capabilities before it
