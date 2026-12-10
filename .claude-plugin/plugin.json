@@ -1,0 +1,46 @@
+{
+  "name": "mamba-event-presence-index",
+  "displayName": "Event Presence Index",
+  "version": "1.2.2",
+  "description": "MCP server for the Mamba Labs Event Presence Index actor on Apify. Company domain in, the third party conferences and trade shows that company publicly says it attends out, with a year for each.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/event-presence-index",
+  "repository": "https://github.com/mambalabsdev/mcp-event-presence-index",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "event-intelligence",
+    "conference-signals",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/event-presence-index",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-event-presence-index/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-event-presence-index": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-event-presence-index@1.2.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}

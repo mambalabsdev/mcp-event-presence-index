@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-event-presence-index"
+        "@mambalabsdev/mcp-event-presence-index@1.2.2"
       ],
       "env": {
         "APIFY_TOKEN": "your-apify-token"
