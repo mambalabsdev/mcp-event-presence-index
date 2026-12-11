@@ -6,6 +6,8 @@
 
 MCP server for the Mamba Labs [Event Presence Index](https://apify.com/mambalabs/event-presence-index) actor on Apify.
 
+![Event Presence Index output sample](docs/screenshots/event-presence-index.png)
+
 Give it a company domain. It returns the third party conferences and trade shows that company publicly says it attends, with a year for each where one can be resolved, as one flat row. Its own conference is reported separately and never mixed into the attendance list.
 
 ## Install
