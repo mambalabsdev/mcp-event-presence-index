@@ -53,6 +53,8 @@ It finds events for roughly 2 companies in 10, and every event it returns is rea
 
 Events dated outside the years you asked for are still returned and flagged, so filter on the event year rather than assuming the input filtered for you.
 
+`event_names_csv` lists every event in one cell, as `Name (year)` separated by semicolons. `events_in_selected_years` counts the events dated inside your `years` input. Both were added on 2026-12-11.
+
 ## Billing
 
 You are charged per company analyzed, plus a small actor start fee. A repeat run inside the 21 day cache window costs nothing new.
