@@ -1,7 +1,7 @@
 {
   "name": "mamba-event-presence-index",
   "displayName": "Event Presence Index",
-  "version": "1.2.2",
+  "version": "1.2.4",
   "description": "MCP server for the Mamba Labs Event Presence Index actor on Apify. Company domain in, the third party conferences and trade shows that company publicly says it attends out, with a year for each.",
   "author": {
     "name": "Mamba Labs",
@@ -36,7 +36,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-event-presence-index@1.2.2"
+        "@mambalabsdev/mcp-event-presence-index@1.2.4"
       ],
       "env": {
         "APIFY_TOKEN": "${user_config.apify_token}"
